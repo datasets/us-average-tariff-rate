@@ -58,8 +58,11 @@ for r in rows:
     a = annual.setdefault(r["year"], dict(year=r["year"], duty_free_imports_thousand_usd=0, dutiable_imports_thousand_usd=0, total_imports_thousand_usd=0, duties_collected_thousand_usd=0))
     for k in ("duty_free_imports_thousand_usd", "dutiable_imports_thousand_usd", "total_imports_thousand_usd", "duties_collected_thousand_usd"):
         a[k] += r[k]
-    a["tariff_law"] = r["tariff_law"]
+    laws = a.setdefault("laws", [])
+    if r["tariff_law"] not in laws:
+        laws.append(r["tariff_law"])
 for a in annual.values():
+    a["tariff_law"] = " / ".join(a.pop("laws"))  # 1930 spans Fordney-McCumber and the Tariff Act of 1930
     a["year_basis"] = "fiscal" if a["year"] <= 1918 else "calendar"
     a["duties_to_total_pct"] = round(100 * a["duties_collected_thousand_usd"] / a["total_imports_thousand_usd"], 1)
     a["duties_to_dutiable_pct"] = round(100 * a["duties_collected_thousand_usd"] / a["dutiable_imports_thousand_usd"], 1)

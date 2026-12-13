@@ -1,6 +1,6 @@
 # Provenance
 
-Retrieved 2026-12-13. `https://www.usitc.gov/documents/dataweb/ave_table.pdf` returns HTTP 403 (Akamai "Access Denied") to scripted requests, so the file was taken from the Internet Archive's capture of that URL on 2026-11-22 (`https://web.archive.org/web/20261122180623id_/https://www.usitc.gov/documents/dataweb/ave_table.pdf`, raw bytes via `id_`). The PDF's metadata gives creation date 26 March 2026; its cover says "March 2026" and Table 1 runs to 2025.
+Retrieved 2026-12-13. `https://www.usitc.gov/documents/dataweb/ave_table.pdf` returned HTTP 403 (Akamai "Access Denied") to our scripted requests on 2026-12-13 (a later scripted request by the fact checker succeeded, with identical bytes), so the file was taken from the Internet Archive's capture of that URL on 2026-11-22 (`https://web.archive.org/web/20261122180623id_/https://www.usitc.gov/documents/dataweb/ave_table.pdf`, raw bytes via `id_`). The PDF's metadata gives creation date 26 March 2026; its cover says "March 2026" and Table 1 runs to 2025.
 
 | File here | Source | Notes |
 |---|---|---|
@@ -10,7 +10,7 @@ Retrieved 2026-12-13. `https://www.usitc.gov/documents/dataweb/ave_table.pdf` re
 
 ## What the build does
 
-`scripts/build.py` extracts Table 1 with `pdftotext -layout`, skips USITC's "Annual average" rows and records the tariff law heading each row sits under. Checks (the build stops if any fails): every year 1891-2025 present; 137 rows (1918 and 1930 each split in two); duty-free plus dutiable equals total within rounding; USITC's two ratios match the values to 0.05 points. The annual file adds the two halves of 1930, keeps fiscal year 1918 and leaves out July-December 1918 (see README), and recomputes the ratios to one decimal.
+`scripts/build.py` extracts Table 1 with `pdftotext -layout`, skips USITC's "Annual average" rows and records the tariff law heading each row sits under. Checks (the build stops if any fails): every year 1891-2025 present; 137 rows (FY1918 plus the July-December 1918 bridge, 1930 in two periods); duty-free plus dutiable equals total within rounding; USITC's two ratios match the values to 0.05 points. The annual file adds the two halves of 1930, keeps fiscal year 1918 and leaves out July-December 1918 (see README), and recomputes the ratios to one decimal.
 
 ## Licence
 

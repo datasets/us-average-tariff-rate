@@ -1,7 +1,7 @@
 {
   "name": "us-average-tariff-rate",
   "title": "US Average Tariff Rate since 1891: Duties Collected as a Share of Imports",
-  "description": "The average tariff the United States actually collected on its imports, every year from 1891 to 2025, from the US International Trade Commission. It more than tripled in 2025, from 2.3% to 7.8% of the value of all imports, the highest since 1947. It was 20% to 29% around 1900, 20% at the Smoot-Hawley peak in 1933, and fell to a low of 1.2% in 2008. Duties collected rose from $76 billion in 2024 to $264 billion in 2025.",
+  "description": "The average tariff the United States actually collected on its goods imports, every year from 1891 to 2025, from the US International Trade Commission. It more than tripled in 2025, from 2.3% to 7.8% of the value of imports, the highest since 1947. It was 20% to 29% around 1900, 20% at the Smoot-Hawley peak in 1933, and fell to a low of 1.2% in 2008. Duties collected rose from $76 billion in 2024 to $264 billion in 2025.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -31,7 +31,7 @@
       "path": "https://www.usitc.gov/documents/dataweb/ave_table.pdf"
     },
     {
-      "title": "Internet Archive capture of that PDF, 22 November 2026 (the copy archived here; usitc.gov refuses scripted downloads)",
+      "title": "Internet Archive capture of that PDF, 22 November 2026 (the copy archived here; usitc.gov returned HTTP 403 to a scripted download on 13 December 2026)",
       "path": "https://web.archive.org/web/20261122180623/https://www.usitc.gov/documents/dataweb/ave_table.pdf"
     }
   ],
@@ -70,7 +70,7 @@
           {
             "name": "duties_to_total_pct",
             "type": "number",
-            "description": "Duties collected as a percentage of the value of all imports for consumption, dutiable and duty-free: the average tariff actually paid on everything the US imported."
+            "description": "Duties collected as a percentage of the value of all goods imports for consumption (customs value), dutiable and duty-free: the average tariff actually paid on US goods imports."
           },
           {
             "name": "duties_to_dutiable_pct",
@@ -85,7 +85,7 @@
           {
             "name": "total_imports_thousand_usd",
             "type": "integer",
-            "description": "Value of all imports for consumption (customs value), thousand US dollars of the day."
+            "description": "Value of all goods imports for consumption (customs value), thousand US dollars of the day."
           },
           {
             "name": "dutiable_imports_thousand_usd",
@@ -105,7 +105,7 @@
           {
             "name": "tariff_law",
             "type": "string",
-            "description": "The tariff law in force, as USITC's table groups the years: McKinley (from 6 Oct 1890), Wilson (28 Aug 1894), Dingley (24 Jul 1897), Payne-Aldrich (6 Aug 1909), Underwood (4 Oct 1913), Fordney-McCumber (22 Sep 1922), and the Tariff Act of 1930 (Smoot-Hawley, from 18 Jun 1930), which as amended remains the basic US tariff law."
+            "description": "The tariff law in force, as USITC's table groups the years: McKinley (from 6 Oct 1890), Wilson (28 Aug 1894), Dingley (24 Jul 1897), Payne-Aldrich (6 Aug 1909), Underwood (4 Oct 1913), Fordney-McCumber (22 Sep 1922), and the Tariff Act of 1930 (Smoot-Hawley, from 18 Jun 1930), which as amended remains the basic US tariff law. In 1930, which spans two laws, the value is \"Fordney-McCumber Law / Tariff Act of 1930\"."
           }
         ]
       }
@@ -113,7 +113,7 @@
     {
       "path": "data/tariff-rate-by-period.csv",
       "name": "tariff-rate-by-period",
-      "title": "US average tariff rate as USITC tabulates it, with 1918 and 1930 split in two",
+      "title": "US average tariff rate as USITC tabulates it, with extra rows for 1918 and 1930",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
@@ -130,7 +130,7 @@
           {
             "name": "period",
             "type": "string",
-            "description": "Part of the year, where USITC splits it: 1918 (Jan. - June) and (July - Dec.) around the switch from fiscal to calendar years, and 1930 (Jan. - June 17) and (June 18 - Dec. 31) either side of the Tariff Act of 1930. \"Full year\" for every other year."
+            "description": "Part of the year, where USITC splits it. 1918: the row USITC labels \"Jan. - June\" is fiscal year 1918 (July 1917 to June 1918; USITC's footnote says 1891-1918 are fiscal years), and \"July - Dec.\" is the half-year bridging the switch to calendar years in 1919. 1930: \"Jan. - June 17\" and \"June 18 - Dec. 31\", either side of the Tariff Act of 1930. \"Full year\" for every other year."
           },
           {
             "name": "tariff_law",
@@ -140,7 +140,7 @@
           {
             "name": "duties_to_total_pct",
             "type": "number",
-            "description": "Duties collected as a percentage of the value of all imports for consumption, dutiable and duty-free: the average tariff actually paid on everything the US imported."
+            "description": "Duties collected as a percentage of the value of all goods imports for consumption (customs value), dutiable and duty-free: the average tariff actually paid on US goods imports."
           },
           {
             "name": "duties_to_dutiable_pct",
@@ -155,7 +155,7 @@
           {
             "name": "total_imports_thousand_usd",
             "type": "integer",
-            "description": "Value of all imports for consumption (customs value), thousand US dollars of the day."
+            "description": "Value of all goods imports for consumption (customs value), thousand US dollars of the day."
           },
           {
             "name": "dutiable_imports_thousand_usd",
@@ -193,9 +193,9 @@
           "grid": true,
           "domain": [
             0,
-            30
+            35
           ],
-          "label": "Duties collected, % of all imports"
+          "label": "Duties collected, % of goods imports"
         },
         "marks": [
           {

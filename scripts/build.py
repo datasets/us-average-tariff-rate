@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Build data/ from USITC Table 1 (archive/usitc-ave-table-1891-2025.pdf). Needs pdftotext (poppler)."""
+"""Build data/ from USITC Table 1 (archive/usitc-ave-table-1891-2025.pdf; needs pdftotext from poppler) and,
+for 1821-1895, Historical Statistics of the United States series U 207-212 (archive/hsus-1975-chapter-u.pdf,
+page 212, a scan without a text layer, transcribed by hand into archive/hsus-1975-series-u207-212-transcribed.csv)."""
 import csv, re, subprocess
 from pathlib import Path
 
@@ -74,3 +76,39 @@ with open(out / "tariff-rate.csv", "w", newline="") as f:
     w.writeheader()
     w.writerows(annual[y] for y in sorted(annual))
 print(f"ok: {len(rows)} period rows, {len(annual)} years")
+
+# Historical Statistics of the United States, Colonial Times to 1970 (Census 1975), series U 207-212:
+# imports for consumption and duties calculated, 1821-1895 (the right-hand column of the table on page 212).
+hsus = list(csv.DictReader(open(ROOT / "archive" / "hsus-1975-series-u207-212-transcribed.csv")))
+assert [int(r["year"]) for r in hsus] == list(range(1895, 1820, -1))
+for r in hsus:
+    t, f, d, du, rt, rd = (float(r[k]) for k in ("total", "free", "dutiable", "duties", "ratio_total", "ratio_dutiable"))
+    # Values are rounded to $1 million, ratios computed from unrounded values: check they agree within rounding.
+    assert abs(f + d - t) <= 1, r
+    assert 100 * (du - 0.5) / (t + 0.5) - 0.02 <= rt <= 100 * (du + 0.5) / (t - 0.5) + 0.02, r
+    assert 100 * (du - 0.5) / (d + 0.5) - 0.02 <= rd <= 100 * (du + 0.5) / (d - 0.5) + 0.02, r
+
+
+def basis(y):
+    return "fiscal, ending 30 September" if y <= 1842 else "9 months, Oct 1842 to June 1843" if y == 1843 else "fiscal, ending 30 June"
+
+
+early = [dict(year=int(r["year"]), year_basis=basis(int(r["year"])), duties_to_total_pct=float(r["ratio_total"]),
+              duties_to_dutiable_pct=float(r["ratio_dutiable"]), total_imports_million_usd=int(r["total"]),
+              dutiable_imports_million_usd=int(r["dutiable"]), duty_free_imports_million_usd=int(r["free"]),
+              duties_calculated_million_usd=int(r["duties"])) for r in sorted(hsus, key=lambda r: int(r["year"]))]
+with open(out / "tariff-rate-1821-1895.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(early[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(early)
+
+# One long series for charts: HSUS to 1890, USITC from 1891.
+long = [dict(year=r["year"], duties_to_total_pct=r["duties_to_total_pct"], duties_to_dutiable_pct=r["duties_to_dutiable_pct"],
+             source="Historical Statistics of the US (duties calculated)") for r in early if r["year"] <= 1890]
+long += [dict(year=a["year"], duties_to_total_pct=a["duties_to_total_pct"], duties_to_dutiable_pct=a["duties_to_dutiable_pct"],
+              source="USITC (duties collected)") for a in (annual[y] for y in sorted(annual))]
+with open(out / "tariff-rate-since-1821.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(long[0]), lineterminator="\n")
+    w.writeheader()
+    w.writerows(long)
+print(f"ok: {len(early)} HSUS years, {len(long)} years in the long series")

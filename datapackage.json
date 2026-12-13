@@ -1,7 +1,7 @@
 {
   "name": "us-average-tariff-rate",
-  "title": "US Average Tariff Rate since 1891: Duties Collected as a Share of Imports",
-  "description": "The average tariff the United States actually collected on its goods imports, every year from 1891 to 2025, from the US International Trade Commission. It more than tripled in 2025, from 2.3% to 7.8% of the value of imports, the highest since 1947. It was 20% to 29% around 1900, 20% at the Smoot-Hawley peak in 1933, and fell to a low of 1.2% in 2008. Duties collected rose from $76 billion in 2024 to $264 billion in 2025.",
+  "title": "US Average Tariff Rate since 1821: Duties as a Share of Imports",
+  "description": "The average tariff the United States actually charged on its goods imports, every year from 1821 to 2025. It more than tripled in 2025, from 2.3% to 7.8% of the value of imports, the highest since 1947. It peaked at 57% in 1830, after the 'Tariff of Abominations', was around 45% after the Civil War and 20% to 30% from the 1870s to 1900, reached 20% again under Smoot-Hawley in 1933, and fell to a low of 1.2% in 2008. From the US International Trade Commission (1891-2025) and the Census Bureau's Historical Statistics of the United States (1821-1895).",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -16,12 +16,15 @@
     "US imports",
     "trade policy",
     "McKinley tariff",
-    "USITC"
+    "USITC",
+    "Tariff of Abominations",
+    "Morrill tariff",
+    "19th century tariffs"
   ],
   "licenses": [
     {
       "name": "US-PD",
-      "title": "Work of the US federal government (US International Trade Commission): public domain in the United States",
+      "title": "Works of the US federal government (US International Trade Commission; US Census Bureau): public domain in the United States",
       "path": "https://www.usa.gov/government-copyright"
     }
   ],
@@ -33,6 +36,10 @@
     {
       "title": "Internet Archive capture of that PDF, 22 November 2026 (the copy archived here; usitc.gov returned HTTP 403 to a scripted download on 13 December 2026)",
       "path": "https://web.archive.org/web/20261122180623/https://www.usitc.gov/documents/dataweb/ave_table.pdf"
+    },
+    {
+      "title": "US Bureau of the Census (1975), Historical Statistics of the United States, Colonial Times to 1970, Bicentennial Edition, Part 2, chapter U, series U 207-212: Value of merchandise imports and duties, 1821 to 1970 (page 212)",
+      "path": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chU.pdf"
     }
   ],
   "upkeep": {
@@ -111,6 +118,100 @@
       }
     },
     {
+      "path": "data/tariff-rate-since-1821.csv",
+      "name": "tariff-rate-since-1821",
+      "title": "US average tariff rate, 1821 to 2025, one series for charts",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year: fiscal years to 1918 (ending 30 September to 1842, 30 June from 1844), calendar years from 1919."
+          },
+          {
+            "name": "duties_to_total_pct",
+            "type": "number",
+            "description": "Duties as a percentage of the value of all goods imports for consumption."
+          },
+          {
+            "name": "duties_to_dutiable_pct",
+            "type": "number",
+            "description": "Duties as a percentage of the value of dutiable imports."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "Historical Statistics of the US (duties calculated) to 1890; USITC (duties collected) from 1891.",
+            "constraints": {
+              "enum": [
+                "Historical Statistics of the US (duties calculated)",
+                "USITC (duties collected)"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/tariff-rate-1821-1895.csv",
+      "name": "tariff-rate-1821-1895",
+      "title": "US average tariff rate, 1821 to 1895 (Historical Statistics of the United States)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (see year_basis)."
+          },
+          {
+            "name": "year_basis",
+            "type": "string",
+            "description": "Year basis: fiscal years ending 30 September to 1842; 1843 covers the nine months October 1842 to June 1843; fiscal years ending 30 June from 1844."
+          },
+          {
+            "name": "duties_to_total_pct",
+            "type": "number",
+            "description": "Duties calculated as a percentage of the value of all imports for consumption, as published (series U 211)."
+          },
+          {
+            "name": "duties_to_dutiable_pct",
+            "type": "number",
+            "description": "Duties calculated as a percentage of the value of dutiable imports, as published (series U 212)."
+          },
+          {
+            "name": "total_imports_million_usd",
+            "type": "integer",
+            "description": "Imports for consumption, million dollars of the day (series U 207)."
+          },
+          {
+            "name": "dutiable_imports_million_usd",
+            "type": "integer",
+            "description": "Dutiable imports, million dollars (series U 209)."
+          },
+          {
+            "name": "duty_free_imports_million_usd",
+            "type": "integer",
+            "description": "Duty-free imports, million dollars (series U 208)."
+          },
+          {
+            "name": "duties_calculated_million_usd",
+            "type": "integer",
+            "description": "Duties calculated on imports for consumption, million dollars (series U 210)."
+          }
+        ]
+      }
+    },
+    {
       "path": "data/tariff-rate-by-period.csv",
       "name": "tariff-rate-by-period",
       "title": "US average tariff rate as USITC tabulates it, with extra rows for 1918 and 1930",
@@ -180,7 +281,7 @@
     {
       "name": "average-tariff",
       "title": "America's average tariff more than tripled in 2025, to the highest since 1947",
-      "resourceName": "tariff-rate",
+      "resourceName": "tariff-rate-since-1821",
       "specType": "plot",
       "spec": {
         "height": 360,
@@ -193,7 +294,7 @@
           "grid": true,
           "domain": [
             0,
-            35
+            62
           ],
           "label": "Duties collected, % of goods imports"
         },
@@ -217,8 +318,8 @@
             "type": "dot",
             "staticData": [
               {
-                "year": 1899,
-                "v": 29.3
+                "year": 1830,
+                "v": 57.32
               },
               {
                 "year": 1933,
@@ -242,9 +343,9 @@
             "type": "text",
             "staticData": [
               {
-                "year": 1899,
-                "v": 29.3,
-                "label": "1899: 29%"
+                "year": 1830,
+                "v": 57.32,
+                "label": "1830: 57%"
               },
               {
                 "year": 1933,

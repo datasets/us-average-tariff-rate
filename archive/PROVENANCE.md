@@ -6,6 +6,9 @@ Retrieved 2026-12-13. `https://www.usitc.gov/documents/dataweb/ave_table.pdf` re
 |---|---|---|
 | `usitc-ave-table-1891-2025.pdf` | USITC, see above | Table 1 (imports for consumption, duties collected, ratio of duties to value, 1891-2025, thousand $) and Tables 2A/2B (imports under preference programmes, not used). Byte for byte. |
 
+| `hsus-1975-chapter-u.pdf` | https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chU.pdf | Historical Statistics of the United States, Colonial Times to 1970, chapter U (scanned, no text layer). Series U 207-212 are on PDF page 31 (printed page 212). |
+| `hsus-1975-series-u207-212-transcribed.csv` | transcribed from the PDF above | 1821-1895 (the right-hand column of the table), typed by hand on 2026-12-13 from 400 dpi crops, with Tesseract OCR as a first pass; every row checked by the build (free + dutiable = total within $1 million; both ratios consistent with the duties within rounding). |
+
 `sources.json` records URL, size, sha256 and retrieval date.
 
 ## What the build does

@@ -4,9 +4,15 @@
     {
       "name": "usitc-ave-table-1891-2025.pdf",
       "url": "https://www.usitc.gov/documents/dataweb/ave_table.pdf",
-      "via": "https://web.archive.org/web/20261122180623id_/https://www.usitc.gov/documents/dataweb/ave_table.pdf",
       "bytes": 270418,
-      "sha256": "1697e0d2c4b7a030b710aac86a443e2cc2de00804cf7f0de205f61dfc4b300a7"
+      "sha256": "1697e0d2c4b7a030b710aac86a443e2cc2de00804cf7f0de205f61dfc4b300a7",
+      "via": "https://web.archive.org/web/20261122180623id_/https://www.usitc.gov/documents/dataweb/ave_table.pdf"
+    },
+    {
+      "name": "hsus-1975-chapter-u.pdf",
+      "url": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chU.pdf",
+      "bytes": 5172905,
+      "sha256": "1a07ac3d2292caace94dfe53084fa77c4f536b98b1e66bb0d07a941f8c872f16"
     }
   ]
 }

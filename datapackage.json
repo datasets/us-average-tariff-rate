@@ -1,0 +1,275 @@
+{
+  "name": "us-average-tariff-rate",
+  "title": "US Average Tariff Rate since 1891: Duties Collected as a Share of Imports",
+  "description": "The average tariff the United States actually collected on its imports, every year from 1891 to 2025, from the US International Trade Commission. It more than tripled in 2025, from 2.3% to 7.8% of the value of all imports, the highest since 1947. It was 20% to 29% around 1900, 20% at the Smoot-Hawley peak in 1933, and fell to a low of 1.2% in 2008. Duties collected rose from $76 billion in 2024 to $264 billion in 2025.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "US tariff rate",
+    "average tariff",
+    "tariff history",
+    "Smoot-Hawley",
+    "tariffs 2025",
+    "customs duties",
+    "effective tariff rate",
+    "duties collected",
+    "US imports",
+    "trade policy",
+    "McKinley tariff",
+    "USITC"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (US International Trade Commission): public domain in the United States",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US International Trade Commission, Office of Analysis and Research Services, U.S. imports for consumption, duties collected, and ratio of duties to value, 1891-2025 (Table 1), March 2026; compiled from official statistics of the US Department of Commerce",
+      "path": "https://www.usitc.gov/documents/dataweb/ave_table.pdf"
+    },
+    {
+      "title": "Internet Archive capture of that PDF, 22 November 2026 (the copy archived here; usitc.gov refuses scripted downloads)",
+      "path": "https://web.archive.org/web/20261122180623/https://www.usitc.gov/documents/dataweb/ave_table.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/tariff-rate.csv",
+      "name": "tariff-rate",
+      "title": "US average tariff rate, one row per year, 1891 to 2025",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year. Fiscal years (ending 30 June) to 1918, calendar years from 1919."
+          },
+          {
+            "name": "year_basis",
+            "type": "string",
+            "description": "fiscal (1891-1918) or calendar (1919 onward).",
+            "constraints": {
+              "enum": [
+                "fiscal",
+                "calendar"
+              ]
+            }
+          },
+          {
+            "name": "duties_to_total_pct",
+            "type": "number",
+            "description": "Duties collected as a percentage of the value of all imports for consumption, dutiable and duty-free: the average tariff actually paid on everything the US imported."
+          },
+          {
+            "name": "duties_to_dutiable_pct",
+            "type": "number",
+            "description": "Duties collected as a percentage of the value of dutiable imports only (goods that were charged any duty)."
+          },
+          {
+            "name": "duty_free_share_pct",
+            "type": "number",
+            "description": "Duty-free imports as a percentage of all imports for consumption."
+          },
+          {
+            "name": "total_imports_thousand_usd",
+            "type": "integer",
+            "description": "Value of all imports for consumption (customs value), thousand US dollars of the day."
+          },
+          {
+            "name": "dutiable_imports_thousand_usd",
+            "type": "integer",
+            "description": "Value of imports subject to duty, thousand US dollars of the day."
+          },
+          {
+            "name": "duty_free_imports_thousand_usd",
+            "type": "integer",
+            "description": "Value of imports entering free of duty, thousand US dollars of the day."
+          },
+          {
+            "name": "duties_collected_thousand_usd",
+            "type": "integer",
+            "description": "Customs duties collected on those imports, thousand US dollars of the day."
+          },
+          {
+            "name": "tariff_law",
+            "type": "string",
+            "description": "The tariff law in force, as USITC's table groups the years: McKinley (from 6 Oct 1890), Wilson (28 Aug 1894), Dingley (24 Jul 1897), Payne-Aldrich (6 Aug 1909), Underwood (4 Oct 1913), Fordney-McCumber (22 Sep 1922), and the Tariff Act of 1930 (Smoot-Hawley, from 18 Jun 1930), which as amended remains the basic US tariff law."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/tariff-rate-by-period.csv",
+      "name": "tariff-rate-by-period",
+      "title": "US average tariff rate as USITC tabulates it, with 1918 and 1930 split in two",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "period"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year as USITC labels it."
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "description": "Part of the year, where USITC splits it: 1918 (Jan. - June) and (July - Dec.) around the switch from fiscal to calendar years, and 1930 (Jan. - June 17) and (June 18 - Dec. 31) either side of the Tariff Act of 1930. \"Full year\" for every other year."
+          },
+          {
+            "name": "tariff_law",
+            "type": "string",
+            "description": "The tariff law in force, as USITC's table groups the years: McKinley (from 6 Oct 1890), Wilson (28 Aug 1894), Dingley (24 Jul 1897), Payne-Aldrich (6 Aug 1909), Underwood (4 Oct 1913), Fordney-McCumber (22 Sep 1922), and the Tariff Act of 1930 (Smoot-Hawley, from 18 Jun 1930), which as amended remains the basic US tariff law."
+          },
+          {
+            "name": "duties_to_total_pct",
+            "type": "number",
+            "description": "Duties collected as a percentage of the value of all imports for consumption, dutiable and duty-free: the average tariff actually paid on everything the US imported."
+          },
+          {
+            "name": "duties_to_dutiable_pct",
+            "type": "number",
+            "description": "Duties collected as a percentage of the value of dutiable imports only (goods that were charged any duty)."
+          },
+          {
+            "name": "duty_free_share_pct",
+            "type": "number",
+            "description": "Duty-free imports as a percentage of all imports for consumption."
+          },
+          {
+            "name": "total_imports_thousand_usd",
+            "type": "integer",
+            "description": "Value of all imports for consumption (customs value), thousand US dollars of the day."
+          },
+          {
+            "name": "dutiable_imports_thousand_usd",
+            "type": "integer",
+            "description": "Value of imports subject to duty, thousand US dollars of the day."
+          },
+          {
+            "name": "duty_free_imports_thousand_usd",
+            "type": "integer",
+            "description": "Value of imports entering free of duty, thousand US dollars of the day."
+          },
+          {
+            "name": "duties_collected_thousand_usd",
+            "type": "integer",
+            "description": "Customs duties collected on those imports, thousand US dollars of the day."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "average-tariff",
+      "title": "America's average tariff more than tripled in 2025, to the highest since 1947",
+      "resourceName": "tariff-rate",
+      "specType": "plot",
+      "spec": {
+        "height": 360,
+        "marginLeft": 44,
+        "x": {
+          "tickFormat": "d",
+          "label": null
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            30
+          ],
+          "label": "Duties collected, % of all imports"
+        },
+        "marks": [
+          {
+            "type": "areaY",
+            "x": "year",
+            "y": "duties_to_total_pct",
+            "y1": 0,
+            "fill": "#1d4ed8",
+            "fillOpacity": 0.1,
+            "tip": false
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "duties_to_total_pct",
+            "stroke": "#1d4ed8"
+          },
+          {
+            "type": "dot",
+            "staticData": [
+              {
+                "year": 1899,
+                "v": 29.3
+              },
+              {
+                "year": 1933,
+                "v": 19.8
+              },
+              {
+                "year": 2008,
+                "v": 1.2
+              },
+              {
+                "year": 2025,
+                "v": 7.8
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "fill": "#1d4ed8",
+            "r": 3
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 1899,
+                "v": 29.3,
+                "label": "1899: 29%"
+              },
+              {
+                "year": 1933,
+                "v": 19.8,
+                "label": "1933 (Smoot-Hawley): 20%"
+              },
+              {
+                "year": 2008,
+                "v": 1.2,
+                "label": "2008: 1.2%"
+              },
+              {
+                "year": 2025,
+                "v": 7.8,
+                "label": "2025: 7.8%"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "middle"
+          }
+        ]
+      }
+    }
+  ]
+}

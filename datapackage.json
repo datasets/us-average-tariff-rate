@@ -1,7 +1,7 @@
 {
   "name": "us-average-tariff-rate",
   "title": "US Average Tariff Rate since 1821: Duties as a Share of Imports",
-  "description": "The average tariff the United States actually charged on its goods imports, every year from 1821 to 2025. It more than tripled in 2025, from 2.3% to 7.8% of the value of imports, the highest since 1947. It peaked at 57% in 1830, after the 'Tariff of Abominations', was around 45% after the Civil War and 20% to 30% from the 1870s to 1900, reached 20% again under Smoot-Hawley in 1933, and fell to a low of 1.2% in 2008. From the US International Trade Commission (1891-2025) and the Census Bureau's Historical Statistics of the United States (1821-1895).",
+  "description": "The average tariff the United States charged on its goods imports, every year from 1821 to 2025. It more than tripled in 2025, from 2.3% to 7.8% of the value of imports, the highest since 1947. It peaked at 57% in 1830, after the 'Tariff of Abominations', was around 45% in 1866-1870 and 20% to 32% from 1873 to 1900, reached 20% again under Smoot-Hawley in 1933, and fell to a low of 1.2% in 2008. From the US International Trade Commission (1891-2025) and the Census Bureau's Historical Statistics of the United States (1821-1895).",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -38,7 +38,7 @@
       "path": "https://web.archive.org/web/20261122180623/https://www.usitc.gov/documents/dataweb/ave_table.pdf"
     },
     {
-      "title": "US Bureau of the Census (1975), Historical Statistics of the United States, Colonial Times to 1970, Bicentennial Edition, Part 2, chapter U, series U 207-212: Value of merchandise imports and duties, 1821 to 1970 (page 212)",
+      "title": "US Bureau of the Census (1975), Historical Statistics of the United States, Colonial Times to 1970, Bicentennial Edition, Part 2, chapter U, series U 207-212: Value of merchandise imports and duties, 1821 to 1970 (printed page 888)",
       "path": "https://www2.census.gov/library/publications/1975/compendia/hist_stats_colonial-1970/hist_stats_colonial-1970p2-chU.pdf"
     }
   ],
@@ -131,12 +131,12 @@
           {
             "name": "year",
             "type": "year",
-            "description": "Year: fiscal years to 1918 (ending 30 September to 1842, 30 June from 1844), calendar years from 1919."
+            "description": "Year: fiscal years to 1918 (ending 30 September to 1842; 1843 covers nine months, October 1842 to June 1843; ending 30 June from 1844), calendar years from 1919."
           },
           {
             "name": "duties_to_total_pct",
             "type": "number",
-            "description": "Duties as a percentage of the value of all goods imports for consumption."
+            "description": "Duties as a percentage of the value of all goods imports for consumption: duties calculated to 1890, duties collected from 1891."
           },
           {
             "name": "duties_to_dutiable_pct",
@@ -296,7 +296,7 @@
             0,
             62
           ],
-          "label": "Duties collected, % of goods imports"
+          "label": "Duties, % of goods imports"
         },
         "marks": [
           {

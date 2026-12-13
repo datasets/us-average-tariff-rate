@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build data/ from USITC Table 1 (archive/usitc-ave-table-1891-2025.pdf; needs pdftotext from poppler) and,
 for 1821-1895, Historical Statistics of the United States series U 207-212 (archive/hsus-1975-chapter-u.pdf,
-page 212, a scan without a text layer, transcribed by hand into archive/hsus-1975-series-u207-212-transcribed.csv)."""
+printed page 888, a scan without a text layer, transcribed by hand into archive/hsus-1975-series-u207-212-transcribed.csv)."""
 import csv, re, subprocess
 from pathlib import Path
 
@@ -78,12 +78,13 @@ with open(out / "tariff-rate.csv", "w", newline="") as f:
 print(f"ok: {len(rows)} period rows, {len(annual)} years")
 
 # Historical Statistics of the United States, Colonial Times to 1970 (Census 1975), series U 207-212:
-# imports for consumption and duties calculated, 1821-1895 (the right-hand column of the table on page 212).
+# imports for consumption and duties calculated, 1821-1895 (the right-hand column of the table on printed page 888).
 hsus = list(csv.DictReader(open(ROOT / "archive" / "hsus-1975-series-u207-212-transcribed.csv")))
 assert [int(r["year"]) for r in hsus] == list(range(1895, 1820, -1))
 for r in hsus:
     t, f, d, du, rt, rd = (float(r[k]) for k in ("total", "free", "dutiable", "duties", "ratio_total", "ratio_dutiable"))
-    # Values are rounded to $1 million, ratios computed from unrounded values: check they agree within rounding.
+    # Values are rounded to $1 million, ratios computed from unrounded values: check they agree within rounding,
+    # plus 0.02 points because one source row (1870: 44.89% on $192m of $426m) is just outside strict rounding.
     assert abs(f + d - t) <= 1, r
     assert 100 * (du - 0.5) / (t + 0.5) - 0.02 <= rt <= 100 * (du + 0.5) / (t - 0.5) + 0.02, r
     assert 100 * (du - 0.5) / (d + 0.5) - 0.02 <= rd <= 100 * (du + 0.5) / (d - 0.5) + 0.02, r

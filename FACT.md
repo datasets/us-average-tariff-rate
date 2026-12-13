@@ -10,4 +10,4 @@ Claims not in the data: that per-unit (specific) duties weighed more as Depressi
 
 ## 1821-1895 (added 2026-12-13)
 
-Spot values from Historical Statistics (archive/hsus-1975-chapter-u.pdf, page 31 of the PDF, printed page 212, right-hand column): 1830 57.32 / 61.69; 1861 14.21 / 18.84; 1868 46.56 / 48.70; 1843 (nine months) 20.13 / 29.19; 1891 25.65 / 46.50. Check at least 15 transcribed rows in archive/hsus-1975-series-u207-212-transcribed.csv against the scan (render the page with `pdftoppm -f 31 -l 31 -r 300`). Claims not in the data: the 1828 "Tariff of Abominations", the low tariffs of 1846 (Walker) and 1857, the Civil War tariffs.
+Spot values from Historical Statistics (archive/hsus-1975-chapter-u.pdf, page 31 of the PDF, printed page 888, right-hand column): 1830 57.32 / 61.69; 1861 14.21 / 18.84; 1868 46.56 / 48.70; 1843 (nine months) 20.13 / 29.19; 1891 25.65 / 46.50. Check at least 15 transcribed rows in archive/hsus-1975-series-u207-212-transcribed.csv against the scan (render the page with `pdftoppm -f 31 -l 31 -r 300`). Claims not in the data: the 1828 "Tariff of Abominations", the low tariffs of 1846 (Walker) and 1857, the Civil War tariffs.

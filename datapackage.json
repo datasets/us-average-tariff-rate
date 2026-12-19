@@ -1,7 +1,7 @@
 {
   "name": "us-average-tariff-rate",
   "title": "US Average Tariff Rate since 1821: Duties as a Share of Imports",
-  "description": "The average tariff the United States charged on its goods imports, every year from 1821 to 2025. It more than tripled in 2025, from 2.3% to 7.8% of the value of imports, the highest since 1947. It peaked at 57% in 1830, after the 'Tariff of Abominations', was around 45% in 1866-1870 and 20% to 32% from 1873 to 1900, reached 20% again under Smoot-Hawley in 1933, and fell to a low of 1.2% in 2008. From the US International Trade Commission (1891-2025) and the Census Bureau's Historical Statistics of the United States (1821-1895).",
+  "description": "The average US tariff more than tripled in 2025, from 2.3% to 7.8% of the value of goods imports, the highest since 1947. It peaked at 57% in 1830, after the 'Tariff of Abominations', was around 45% in 1866-1870 and 20% to 32% from 1873 to 1900, reached 20% again under Smoot-Hawley in 1933, and fell to a low of 1.2% in 2008. Duties as a share of imports every year from 1821 to 2025, from the US International Trade Commission (1891-2025) and the Census Bureau's Historical Statistics of the United States (1821-1895).",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -304,7 +304,7 @@
             "x": "year",
             "y": "duties_to_total_pct",
             "y1": 0,
-            "fill": "#1d4ed8",
+            "fill": "#111827",
             "fillOpacity": 0.1,
             "tip": false
           },
@@ -312,7 +312,7 @@
             "type": "line",
             "x": "year",
             "y": "duties_to_total_pct",
-            "stroke": "#1d4ed8"
+            "stroke": "#111827"
           },
           {
             "type": "dot",
@@ -336,7 +336,7 @@
             ],
             "x": "year",
             "y": "v",
-            "fill": "#1d4ed8",
+            "fill": "#111827",
             "r": 3
           },
           {

@@ -2,7 +2,7 @@ The average tariff the United States collected on its imports more than tripled 
 
 ## What stands out
 
-- **2025 reached the highest rate since 1947.** Duties collected rose from $76 billion in 2024 to $264 billion in 2025, while the value of goods imports grew 4%. The rate, 7.8%, was last that high in 1947 (7.9%). On dutiable goods alone it went from 7.5% to 19.7%, and the share of imports entering duty-free fell from 69% to 61%.
+- **2025 reached the highest rate since 1947.** Duties collected rose from $76 billion in 2024 to $264 billion in 2025, while the value of goods imports grew 4%. The rate, 7.8%, was last that high in 1947 (7.9%). On dutiable goods alone it went from 7.5% to 19.7%, and the share of imports entering duty-free fell from 69% to 60%.
 - **Tariffs were highest in the 19th century.** Duties reached 57% of the value of all imports in 1830, after the 1828 "Tariff of Abominations", fell to 14% in fiscal 1861 after the low tariffs of 1846 and 1857 (the Morrill tariff took effect only in April 1861), and rose to 47% in 1868 under the Civil War tariffs.
 - **They were still high in the McKinley and Dingley years.** Around 1900 the US collected 20% to 29% of the value of all its imports (29% in 1899), and about half the value of dutiable goods.
 - **Smoot-Hawley pushed the rate back up to 20%.** After the Tariff Act of 1930, duties reached 19.8% of all imports in 1933 and 59% of dutiable imports in 1932, partly because many duties were fixed amounts per unit that weighed more as prices fell in the Depression ([Irwin 1998](https://www.nber.org/system/files/working_papers/w5509/w5509.pdf)).

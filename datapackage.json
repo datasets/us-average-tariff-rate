@@ -326,10 +326,6 @@
                 "v": 19.8
               },
               {
-                "year": 2008,
-                "v": 1.2
-              },
-              {
                 "year": 2025,
                 "v": 7.8
               }
@@ -341,6 +337,11 @@
           },
           {
             "type": "text",
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -3,
+            "textAnchor": "start",
             "staticData": [
               {
                 "year": 1830,
@@ -351,23 +352,24 @@
                 "year": 1933,
                 "v": 19.8,
                 "label": "1933 (Smoot-Hawley): 20%"
-              },
-              {
-                "year": 2008,
-                "v": 1.2,
-                "label": "2008: 1.2%"
-              },
+              }
+            ],
+            "dx": 7
+          },
+          {
+            "type": "text",
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -12,
+            "textAnchor": "end",
+            "staticData": [
               {
                 "year": 2025,
                 "v": 7.8,
                 "label": "2025: 7.8%"
               }
-            ],
-            "x": "year",
-            "y": "v",
-            "text": "label",
-            "dy": -10,
-            "textAnchor": "middle"
+            ]
           }
         ]
       }
